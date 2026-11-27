@@ -1,14 +1,19 @@
 
-Shader "Custom/ParticleGlow"
+Shader "Custom/SpriteGlow"
 {
     Properties
     {
+        [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         [HDR] _Color ("Tint", Color) = (1,1,1,1)
+
         _Intensity ("Glow Intensity", Range(0,10)) = 2
         _Softness ("Glow Softness", Range(1,10)) = 3
-        _CoreSize ("Core Size", Range(0.01,0.5)) = 0.15
+        _CoreSize ("Core Size", Range(0.01,0.5)) = 0.09
         _CoreIntensity ("Core Intensity", Range(0,5)) = 1.5
         _Opacity ("Opacity", Range(0,1)) = 1
+
+        _GlowRadius ("Glow Radius", Range(0.1,0.95)) = 0.8
+        _EdgeFade ("Edge Fade", Range(0.01,0.5)) = 0.2
     }
 
     SubShader
@@ -18,9 +23,11 @@ Shader "Custom/ParticleGlow"
             "Queue" = "Transparent"
             "RenderType" = "Transparent"
             "IgnoreProjector" = "True"
+            "CanUseSpriteAtlas" = "False"
+            "PreviewType" = "Plane"
         }
 
-        Blend SrcAlpha One
+        Blend One One
         ZWrite Off
         Cull Off
         Lighting Off
@@ -54,6 +61,8 @@ Shader "Custom/ParticleGlow"
             float _CoreSize;
             float _CoreIntensity;
             float _Opacity;
+            float _GlowRadius;
+            float _EdgeFade;
 
             v2f vert(appdata v)
             {
@@ -68,40 +77,55 @@ Shader "Custom/ParticleGlow"
 
             float4 frag(v2f i) : SV_Target
             {
-                // Distance from particle center
+                // Centered sprite coordinates
                 float2 uv = i.uv * 2.0 - 1.0;
+
                 float dist = length(uv);
 
-                // Soft outer glow
+                // Keep glow inside sprite boundaries
+                float radius = max(_GlowRadius, 0.001);
+                float normalizedDist = dist / radius;
+
+                // Soft radial glow
                 float glow = pow(
-                    saturate(1.0 - dist),
+                    saturate(1.0 - normalizedDist),
                     _Softness
                 );
 
-                // Bright central core
+                // Bright center
                 float d = dist / max(_CoreSize, 0.001);
                 float core = exp(-d * d * 4.0);
 
-                float3 baseColor =
-                    i.color.rgb * _Color.rgb;
-
-                float3 finalColor =
-                    baseColor * glow * _Intensity
-                    + lerp(baseColor, float3(1,1,1), 0.7)
-                    * core * _CoreIntensity;
-
-                // Respect particle lifetime transparency
+                // Smooth boundary protection
                 float edgeMask = 1.0 - smoothstep(
-                    0.65, 0.95, dist
+                    radius * (1.0 - _EdgeFade),
+                    radius,
+                    dist
                 );
 
-                float alpha =
-                    i.color.a * _Color.a * _Opacity * edgeMask;
+                float3 tint = i.color.rgb * _Color.rgb;
 
-                return float4(finalColor, alpha);
+                float3 glowColor =
+                    tint * glow * _Intensity;
+
+                float3 coreColor =
+                    lerp(tint, float3(1,1,1), 0.7)
+                    * core * _CoreIntensity;
+
+                float alpha =
+                    i.color.a *
+                    _Color.a *
+                    _Opacity *
+                    edgeMask;
+
+                float3 finalColor =
+                    (glowColor + coreColor) * alpha;
+
+                return float4(finalColor, 0);
             }
 
             ENDCG
         }
     }
 }
+

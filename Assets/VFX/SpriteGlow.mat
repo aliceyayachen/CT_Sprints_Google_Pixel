@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: ParticleGlow
+  m_Name: SpriteGlow
   m_Shader: {fileID: 4800000, guid: b712668145dbd4bd395e04b67a1761d9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -63,14 +63,16 @@ Material:
     m_Floats:
     - _BumpScale: 1
     - _CoreIntensity: 1.5
-    - _CoreSize: 0.09
+    - _CoreSize: 0.346
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
+    - _EdgeFade: 0.366
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _Intensity: 2
+    - _GlowRadius: 0.8
+    - _Intensity: 8.9
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
