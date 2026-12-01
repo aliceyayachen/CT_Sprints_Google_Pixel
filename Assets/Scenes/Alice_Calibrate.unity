@@ -249,7 +249,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7674f9ca6e4900e4f84d2fea2e097c64, type: 2}
+  - {fileID: 2100000, guid: 0de5691c2736e94409ac5ab2735f9b9b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1036,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579036979240621805, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
       propertyPath: smoothingValue
-      value: 1
+      value: 0.723
       objectReference: {fileID: 0}
     - target: {fileID: 3579036979240621805, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
       propertyPath: delayBeforeSpawn
