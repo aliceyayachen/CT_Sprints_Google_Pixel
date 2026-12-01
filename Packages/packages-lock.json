@@ -12,6 +12,12 @@
       },
       "hash": "8379f17aaede3dfe87b59315b10a644986369780"
     },
+    "com.unity.2d.sprite": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {}
+    },
     "com.unity.collab-proxy": {
       "version": "2.13.6",
       "depth": 0,
