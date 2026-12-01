@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &140806193181360852
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1720257911967150172, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_Name
+      value: Skater_02 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720257911967150172, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.42102
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.92792
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 426015421218380725, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1720257911967150172, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6686073254353618236}
+  m_SourcePrefab: {fileID: 100100000, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+--- !u!1 &1597558545595462280 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1720257911967150172, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
+  m_PrefabInstance: {fileID: 140806193181360852}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6686073254353618236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597558545595462280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cca742275bd2ffd4dab5d0bdf4800e2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrailFollower
+  floorHeight: 0
+  heightAboveFloor: 0.02
+  followPlayer: 1
+  onlyCalibratedMarkers: 1
+  target: {fileID: 0}
+  targetIsVisitor: 0
+  mouseCamera: {fileID: 0}
+  smoothSpeed: 6
+  maxJump: 1
+  jumpConfirmTime: 0.4
+  forgetAfter: 2
+  following: 
+  dropouts: 0
+  glitchesIgnored: 0
+  trailWipes: 0

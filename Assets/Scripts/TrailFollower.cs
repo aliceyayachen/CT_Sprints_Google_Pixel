@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Moves the trail along the floor.
-// Follow Player ON:  follows the nearest calibrated visitor marker (made by CalibratedVisitors).
-// Follow Player OFF: follows Target, or the mouse if Target is empty (laptop testing).
+// Target Is Visitor ON: follows one visitor (Target). Set automatically by VisitorTrails.
+// Follow Player ON:     follows the nearest calibrated visitor marker (single-trail mode).
+// Otherwise:            follows Target, or the mouse if Target is empty (laptop testing).
 // The trail always stays at Floor Height.
 public class TrailFollower : MonoBehaviour
 {
@@ -16,7 +17,9 @@ public class TrailFollower : MonoBehaviour
     public bool followPlayer = false;
     [Tooltip("ON: only follow markers made by CalibratedVisitors (ignores raw ZED avatars that are briefly tagged Player).")]
     public bool onlyCalibratedMarkers = true;
-    public Transform target;      // used only when Follow Player is OFF
+    public Transform target;
+    [Tooltip("ON: Target is a tracked visitor (glitch filter on; if they're hidden, the trail waits). Set automatically by VisitorTrails.")]
+    public bool targetIsVisitor = false;
     public Camera mouseCamera;    // leave empty = use Main Camera
 
     [Header("Movement")]
@@ -50,7 +53,7 @@ public class TrailFollower : MonoBehaviour
         if (!TryGetGoal(out goal, out fromTracking))
         {
             // Nobody seen right now: keep the trail where it is.
-            if (followPlayer)
+            if (fromTracking)
             {
                 if (!wasLost) { dropouts++; wasLost = true; }
                 lostTimer += Time.deltaTime;
@@ -65,7 +68,7 @@ public class TrailFollower : MonoBehaviour
 
         if (fromTracking)
         {
-            // First person after a long gap: start a fresh trail right where they are.
+            // First sighting after a long gap: start a fresh trail right where they are.
             if (!hasLastGoal)
             {
                 Snap(goal);
@@ -102,7 +105,21 @@ public class TrailFollower : MonoBehaviour
         goal = transform.position;
         fromTracking = false;
 
-        // 1. Follow a tracked visitor
+        // 1. Follow one specific visitor (one trail per person)
+        if (targetIsVisitor)
+        {
+            fromTracking = true;
+            if (target == null || !target.gameObject.activeInHierarchy)
+            {
+                following = "visitor not seen";
+                return false;
+            }
+            following = target.name;
+            goal = target.position;
+            return true;
+        }
+
+        // 2. Follow the nearest tracked visitor
         if (followPlayer)
         {
             fromTracking = true;
@@ -117,7 +134,7 @@ public class TrailFollower : MonoBehaviour
             return true;
         }
 
-        // 2. Follow a target object
+        // 3. Follow a target object
         if (target != null)
         {
             following = target.name;
@@ -125,7 +142,7 @@ public class TrailFollower : MonoBehaviour
             return true;
         }
 
-        // 3. Follow the mouse on the floor plane
+        // 4. Follow the mouse on the floor plane
         following = "mouse";
         if (Mouse.current == null) return false;
 
