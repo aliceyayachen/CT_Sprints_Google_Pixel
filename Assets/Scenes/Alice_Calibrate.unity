@@ -291,7 +291,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.9, y: -3.54, z: -4.08}
-  m_LocalScale: {x: 19.055, y: 1, z: 9.9249}
+  m_LocalScale: {x: 17.619587, y: 1, z: 9.457933}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -315,9 +315,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrailFollower
   floorHeight: 0
   heightAboveFloor: 0.02
+  followPlayer: 1
+  onlyCalibratedMarkers: 1
   target: {fileID: 0}
   mouseCamera: {fileID: 0}
   smoothSpeed: 6
+  maxJump: 1
+  jumpConfirmTime: 0.4
+  forgetAfter: 2
+  following: 
+  dropouts: 0
+  glitchesIgnored: 0
+  trailWipes: 0
 --- !u!1 &1010176617
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,7 +435,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1392740634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,6 +599,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1624917282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1624917284}
+  - component: {fileID: 1624917283}
+  m_Layer: 0
+  m_Name: CalibratedVisitors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1624917283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624917282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f53a366c93a3d244688022356f91e14f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CalibratedVisitors
+  fileName: floor_calibration.json
+  showMarkers: 1
+  hideTrackedBodies: 0
+  markerSize: 0.2
+  smoothTime: 0.15
+  maxJump: 1.5
+  jumpConfirmTime: 0.3
+  calibrationLoaded: 0
+  calibrationInfo: 
+  visitorsTracked: 0
+  bodiesHiddenParts: 0
+  bodyObjectName: 
+--- !u!4 &1624917284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624917282}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.83789, y: -3.04, z: -7.67664}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1673540942
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,7 +671,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &1673540943
 Light:
   m_ObjectHideFlags: 0
@@ -814,7 +879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1720257911967150172, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2850119750216244827, guid: 19f44d6f8c14be74cabbd1975cb429e1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -966,8 +1031,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3579036979240621805, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
+      propertyPath: showSEARCHING
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579036979240621805, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
       propertyPath: smoothingValue
-      value: 0.75
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579036979240621805, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
+      propertyPath: delayBeforeSpawn
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 3826859091018452828, guid: d4bb52a6cbc121c4e8d49924c297c71f, type: 3}
       propertyPath: m_Name
@@ -1040,3 +1113,4 @@ SceneRoots:
   - {fileID: 1392740635}
   - {fileID: 423707689}
   - {fileID: 1010176620}
+  - {fileID: 1624917284}
